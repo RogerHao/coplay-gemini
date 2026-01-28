@@ -1,0 +1,1 @@
+export { StarDecoration } from "./StarDecoration";

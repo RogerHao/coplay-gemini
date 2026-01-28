@@ -1,0 +1,1 @@
+export { OwlMascot } from "./OwlMascot";
