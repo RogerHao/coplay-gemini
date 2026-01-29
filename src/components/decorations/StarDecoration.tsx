@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -18,16 +18,28 @@ interface StarDecorationProps {
   className?: string;
 }
 
+// Seeded random for consistent star positions
+function seededRandom(seed: number): number {
+  const x = Math.sin(seed * 9999) * 10000;
+  return x - Math.floor(x);
+}
+
+function generateStars(count: number): Star[] {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    x: seededRandom(i * 3 + 1) * 100,
+    y: seededRandom(i * 3 + 2) * 60, // Top 60% of screen
+    size: seededRandom(i * 3 + 3) * 8 + 4, // 4-12px
+    delay: seededRandom(i * 3 + 4) * 2,
+    duration: seededRandom(i * 3 + 5) * 2 + 1.5, // 1.5-3.5s
+  }));
+}
+
 export function StarDecoration({ count = 15, className }: StarDecorationProps) {
-  const stars = useMemo<Star[]>(() => {
-    return Array.from({ length: count }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 60, // Top 60% of screen
-      size: Math.random() * 8 + 4, // 4-12px
-      delay: Math.random() * 2,
-      duration: Math.random() * 2 + 1.5, // 1.5-3.5s
-    }));
+  const [stars, setStars] = useState<Star[]>(() => generateStars(count));
+
+  useEffect(() => {
+    setStars(generateStars(count));
   }, [count]);
 
   return (
